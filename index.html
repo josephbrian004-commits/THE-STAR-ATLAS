@@ -1,0 +1,1137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070914">
+  <meta name="description" content="The Star Atlas — an interactive astronomy museum exploring the Solar System, stars, galaxies, black holes, nebulae, exoplanets and the mysteries of the universe.">
+  <title>THE STAR ATLAS — Explore the Universe</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/atlas-data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="ambient-glow glow-one" aria-hidden="true"></div>
+  <div class="ambient-glow glow-two" aria-hidden="true"></div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="site-header" id="top">
+    <a class="brand" href="#home" aria-label="The Star Atlas home">
+      <span class="brand-symbol">✦</span>
+      <span class="brand-name">THE STAR <strong>ATLAS</strong></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation" aria-expanded="false"
+      aria-controls="primaryNav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+      <a href="#universe">Universe</a>
+      <a href="#solar-system">Solar System</a>
+      <a href="#stars">Stars</a>
+      <a href="#deep-space">Deep Space</a>
+      <a href="#characters">Explorers</a>
+      <a href="#discoveries">Discoveries</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" id="searchOpen" aria-label="Open search">⌕</button>
+      <a class="header-cta" href="#explore">Start exploring <span>↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> A DIGITAL MUSEUM OF THE COSMOS</p>
+
+        <h1>
+          THE UNIVERSE<br>
+          IS <span>WAITING.</span>
+        </h1>
+
+        <p class="hero-description">
+          From the birth of the first stars to worlds orbiting distant suns,
+          journey through the science, beauty and unanswered questions of
+          our extraordinary universe.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#explore">Begin your journey <span>→</span></a>
+          <a class="button button-ghost" href="#universe">Discover the universe</a>
+        </div>
+
+        <div class="hero-statistics">
+          <div>
+            <strong>13.8B</strong>
+            <span>Years of cosmic history</span>
+          </div>
+          <div>
+            <strong>8</strong>
+            <span>Planets in our Solar System</span>
+          </div>
+          <div>
+            <strong>∞</strong>
+            <span>Questions to explore</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Illustration of a glowing planet in deep space">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="hero-planet"></div>
+        <div class="hero-moon"></div>
+        <div class="planet-label label-one">UNKNOWN WORLDS</div>
+        <div class="planet-label label-two">BEYOND OUR SUN</div>
+        <span class="floating-star star-a">✦</span>
+        <span class="floating-star star-b">✧</span>
+        <span class="floating-star star-c">✦</span>
+      </div>
+
+      <div class="scroll-indicator">
+        <span></span>
+        SCROLL TO EXPLORE
+      </div>
+    </section>
+
+    <!-- SEARCH PANEL -->
+    <section class="search-panel" id="searchPanel" hidden aria-label="Search the Star Atlas">
+      <div class="search-panel-inner">
+        <label for="atlasSearch">Search the universe</label>
+        <div class="search-input-wrap">
+          <input id="atlasSearch" type="search"
+            placeholder="Try black holes, Saturn, nebulae..."
+            autocomplete="off">
+          <button id="searchClose" aria-label="Close search">✕</button>
+        </div>
+        <div id="searchResults" class="search-results" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro-section section-padding" id="explore">
+      <div class="section-heading">
+        <p class="eyebrow">YOUR COSMIC JOURNEY BEGINS</p>
+        <h2>Not just a website.<br><span>A universe of knowledge.</span></h2>
+      </div>
+
+      <div class="intro-grid">
+        <div class="intro-copy">
+          <p>
+            Astronomy is the scientific study of everything beyond Earth's
+            atmosphere. It explores planets, moons, stars, galaxies, cosmic
+            radiation, and the physical laws that shape the universe.
+          </p>
+          <p>
+            The Star Atlas brings these subjects together in one learning
+            experience. Each destination introduces the evidence, discoveries,
+            scientific methods and open questions behind what we know.
+          </p>
+          <a class="text-link" href="#universe">Explore the destinations <span>→</span></a>
+        </div>
+
+        <div class="intro-highlight">
+          <span class="highlight-icon">✧</span>
+          <p class="eyebrow">A QUESTION TO BEGIN WITH</p>
+          <h3>How much of the universe can humanity actually observe?</h3>
+          <p>
+            The observable universe is the region from which light has had
+            time to reach us since the early universe. It is enormous—but it
+            is not necessarily the whole universe.
+          </p>
+          <a href="#universe" class="text-link">Uncover the answer →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIVERSE -->
+    <section class="destination-section section-padding" id="universe">
+      <div class="section-heading">
+        <p class="eyebrow">01 / THE BIG PICTURE</p>
+        <h2>Explore the <span>Universe.</span></h2>
+        <p class="section-description">
+          Understand the largest structures, longest distances and oldest
+          evidence known to modern astronomy.
+        </p>
+      </div>
+
+      <div class="feature-card universe-feature">
+        <div class="feature-image universe-art" role="img"
+          aria-label="Artistic view of galaxies across deep space">
+          <span class="image-caption">THE COSMIC WEB</span>
+        </div>
+        <div class="feature-content">
+          <p class="eyebrow">THE GRAND STRUCTURE</p>
+          <h3>A universe filled with galaxies</h3>
+          <p>
+            Galaxies are enormous gravitationally bound systems containing
+            stars, gas, dust, stellar remnants and dark matter. They gather
+            into groups and clusters, connected on the largest scales by
+            enormous filaments.
+          </p>
+          <a href="#galaxies" class="text-link">Explore galaxies →</a>
+        </div>
+      </div>
+
+      <div class="topic-grid">
+        <article class="topic-card">
+          <span class="topic-number">01</span>
+          <span class="topic-icon">🌌</span>
+          <h3>The Observable Universe</h3>
+          <p>Cosmic horizons, expansion, light travel time and the limits of observation.</p>
+          <a href="#cosmic-scale">Explore topic →</a>
+        </article>
+
+        <article class="topic-card">
+          <span class="topic-number">02</span>
+          <span class="topic-icon">🕰</span>
+          <h3>Cosmic History</h3>
+          <p>From the early hot universe to the formation of stars and galaxies.</p>
+          <a href="#timeline">Explore timeline →</a>
+        </article>
+
+        <article class="topic-card">
+          <span class="topic-number">03</span>
+          <span class="topic-icon">🌀</span>
+          <h3>Dark Matter</h3>
+          <p>Investigate the gravitational evidence for matter that does not emit light.</p>
+          <a href="#mysteries">Explore mystery →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SOLAR SYSTEM -->
+    <section class="solar-section section-padding" id="solar-system">
+      <div class="section-heading">
+        <p class="eyebrow">02 / OUR CELESTIAL NEIGHBOURHOOD</p>
+        <h2>Our <span>Solar System.</span></h2>
+        <p class="section-description">
+          Eight planets, hundreds of known moons, countless smaller bodies,
+          and one star that makes life on Earth possible.
+        </p>
+      </div>
+
+      <div class="solar-intro">
+        <div>
+          <h3>One star.<br>Many different worlds.</h3>
+          <p>
+            Our Solar System formed about 4.6 billion years ago from a
+            collapsing cloud of gas and dust. The Sun contains almost all
+            of its system's mass. The planets orbit it in a broad, flattened
+            region called the ecliptic plane.
+          </p>
+        </div>
+        <div class="solar-fact">
+          <strong>4.6B</strong>
+          <span>Approximate age of the Solar System in years</span>
+        </div>
+      </div>
+
+      <div class="planet-showcase" id="planetShowcase">
+        <article class="planet-card planet-mercury" data-planet="Mercury">
+          <div class="planet-art"></div>
+          <h3>Mercury</h3>
+          <p>The smallest planet and the closest to the Sun.</p>
+          <button class="details-button" data-open-topic="mercury">Discover Mercury ↗</button>
+        </article>
+
+        <article class="planet-card planet-venus" data-planet="Venus">
+          <div class="planet-art"></div>
+          <h3>Venus</h3>
+          <p>A world with a dense atmosphere and an extreme greenhouse effect.</p>
+          <button class="details-button" data-open-topic="venus">Discover Venus ↗</button>
+        </article>
+
+        <article class="planet-card planet-earth" data-planet="Earth">
+          <div class="planet-art"></div>
+          <h3>Earth</h3>
+          <p>Our home: a dynamic planet with liquid surface water and known life.</p>
+          <button class="details-button" data-open-topic="earth">Discover Earth ↗</button>
+        </article>
+
+        <article class="planet-card planet-mars" data-planet="Mars">
+          <div class="planet-art"></div>
+          <h3>Mars</h3>
+          <p>A cold desert world with ancient river valleys and giant volcanoes.</p>
+          <button class="details-button" data-open-topic="mars">Discover Mars ↗</button>
+        </article>
+
+        <article class="planet-card planet-jupiter" data-planet="Jupiter">
+          <div class="planet-art"></div>
+          <h3>Jupiter</h3>
+          <p>The largest planet, with powerful storms and a vast moon system.</p>
+          <button class="details-button" data-open-topic="jupiter">Discover Jupiter ↗</button>
+        </article>
+
+        <article class="planet-card planet-saturn" data-planet="Saturn">
+          <div class="planet-art"></div>
+          <h3>Saturn</h3>
+          <p>A gas giant famous for its extensive rings of icy material.</p>
+          <button class="details-button" data-open-topic="saturn">Discover Saturn ↗</button>
+        </article>
+
+        <article class="planet-card planet-uranus" data-planet="Uranus">
+          <div class="planet-art"></div>
+          <h3>Uranus</h3>
+          <p>An ice giant that rotates with an unusually extreme axial tilt.</p>
+          <button class="details-button" data-open-topic="uranus">Discover Uranus ↗</button>
+        </article>
+
+        <article class="planet-card planet-neptune" data-planet="Neptune">
+          <div class="planet-art"></div>
+          <h3>Neptune</h3>
+          <p>A distant ice giant with powerful winds and a deep blue appearance.</p>
+          <button class="details-button" data-open-topic="neptune">Discover Neptune ↗</button>
+        </article>
+      </div>
+
+      <div class="did-you-know">
+        <span class="fact-label">✦ DID YOU KNOW?</span>
+        <p>
+          A day on Venus—one complete rotation relative to distant stars—
+          lasts longer than its year, the time it takes to orbit the Sun.
+        </p>
+        <span class="fact-source">NASA Solar System Exploration</span>
+      </div>
+
+      <div class="secondary-worlds">
+        <h3>Beyond the eight planets</h3>
+        <div class="secondary-world-grid">
+          <article><strong>Pluto</strong><span>Dwarf planet in the Kuiper Belt</span></article>
+          <article><strong>Ceres</strong><span>Dwarf planet in the asteroid belt</span></article>
+          <article><strong>Europa</strong><span>Jupiter's icy moon</span></article>
+          <article><strong>Titan</strong><span>Saturn's moon with lakes of liquid hydrocarbons</span></article>
+          <article><strong>Enceladus</strong><span>Saturn's icy moon with water-rich plumes</span></article>
+          <article><strong>Ganymede</strong><span>The largest moon in the Solar System</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COSMIC SCALE -->
+    <section class="scale-section section-padding" id="cosmic-scale">
+      <div class="section-heading">
+        <p class="eyebrow">03 / MEASURING THE IMMENSE</p>
+        <h2>Cosmic <span>Scale.</span></h2>
+        <p class="section-description">
+          The universe challenges ordinary intuition. Explore the units
+          astronomers use to describe immense distances.
+        </p>
+      </div>
+
+      <div class="scale-explorer">
+        <div class="scale-explorer-copy">
+          <h3>How far is far?</h3>
+          <p>
+            A light-year is a unit of distance, not time. It is the distance
+            light travels through a vacuum in one year: about 9.46 trillion
+            kilometres.
+          </p>
+          <div class="scale-fact-list">
+            <div><strong>1.3 seconds</strong><span>Approximate light travel time from the Moon to Earth</span></div>
+            <div><strong>8 minutes 20 seconds</strong><span>Approximate light travel time from the Sun to Earth</span></div>
+            <div><strong>4.24 light-years</strong><span>Approximate distance to Proxima Centauri</span></div>
+          </div>
+        </div>
+        <div class="scale-visual">
+          <div class="scale-orbit scale-sun"></div>
+          <div class="scale-orbit scale-earth"></div>
+          <div class="scale-orbit scale-proxima"></div>
+          <span class="scale-point sun-point">SUN</span>
+          <span class="scale-point earth-point">EARTH</span>
+          <span class="scale-point star-point">PROXIMA CENTAURI</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STARS -->
+    <section class="stars-section section-padding" id="stars">
+      <div class="section-heading">
+        <p class="eyebrow">04 / THE ENGINES OF THE COSMOS</p>
+        <h2>The Life of <span>Stars.</span></h2>
+        <p class="section-description">
+          Stars are born from collapsing clouds of gas and dust. Their lives
+          are shaped by gravity, pressure, nuclear fusion and mass.
+        </p>
+      </div>
+
+      <div class="stellar-intro">
+        <div class="stellar-art" role="img" aria-label="Artistic view of a star surrounded by glowing gas"></div>
+        <div>
+          <h3>Every star has a story.</h3>
+          <p>
+            A star forms when gravity pulls material in a molecular cloud
+            together. As the central region becomes denser and hotter,
+            conditions may eventually allow hydrogen nuclei to fuse into
+            helium. The energy released helps support the star against
+            gravitational collapse.
+          </p>
+          <p>
+            A star's mass strongly influences its temperature, luminosity,
+            lifetime and final evolutionary stage.
+          </p>
+        </div>
+      </div>
+
+      <div class="stellar-stages" id="stellarStages">
+        <article class="stage-card">
+          <span class="stage-index">01</span>
+          <div class="stage-symbol">☁</div>
+          <h3>Nebula</h3>
+          <p>A cold, dense region of gas and dust can become the birthplace of stars.</p>
+        </article>
+        <article class="stage-card">
+          <span class="stage-index">02</span>
+          <div class="stage-symbol">✧</div>
+          <h3>Protostar</h3>
+          <p>Gravity compresses the material, heating the growing central object.</p>
+        </article>
+        <article class="stage-card">
+          <span class="stage-index">03</span>
+          <div class="stage-symbol">☀</div>
+          <h3>Main Sequence</h3>
+          <p>Hydrogen fusion in the core provides energy for a long stable phase.</p>
+        </article>
+        <article class="stage-card">
+          <span class="stage-index">04</span>
+          <div class="stage-symbol">🔴</div>
+          <h3>Giant Phase</h3>
+          <p>After core hydrogen is depleted, the star's structure changes and its outer layers expand.</p>
+        </article>
+        <article class="stage-card">
+          <span class="stage-index">05</span>
+          <div class="stage-symbol">✴</div>
+          <h3>Stellar Remnant</h3>
+          <p>Depending on its initial mass, the star may leave a white dwarf, neutron star or black hole.</p>
+        </article>
+      </div>
+
+      <div class="did-you-know">
+        <span class="fact-label">✦ DID YOU KNOW?</span>
+        <p>
+          The Sun is about 4.6 billion years old and is roughly halfway
+          through its main-sequence lifetime.
+        </p>
+        <span class="fact-source">NASA — Sun and stellar evolution resources</span>
+      </div>
+
+      <div class="stellar-branches">
+        <article>
+          <h3>Lower-mass star pathway</h3>
+          <p>Cloud → Protostar → Main sequence → Red giant → Planetary nebula → White dwarf.</p>
+        </article>
+        <article>
+          <h3>Massive star pathway</h3>
+          <p>Cloud → Protostar → Main sequence → Supergiant → Core-collapse supernova → Neutron star or black hole.</p>
+        </article>
+      </div>
+      <p class="science-note">
+        These are simplified pathways. Actual stellar evolution depends on
+        mass, composition, rotation and interactions with companion stars.
+      </p>
+    </section>
+
+    <!-- NEBULAE -->
+    <section class="nebula-section section-padding" id="nebulae">
+      <div class="section-heading">
+        <p class="eyebrow">05 / CLOUDS OF CREATION</p>
+        <h2>The <span>Nebulae.</span></h2>
+        <p class="section-description">
+          Vast clouds of gas and dust reveal both the birth and death of stars.
+        </p>
+      </div>
+
+      <div class="nebula-grid">
+        <article class="nebula-card nebula-emission">
+          <div class="nebula-art"></div>
+          <div class="nebula-card-copy">
+            <span>01 / GLOWING GAS</span>
+            <h3>Emission Nebulae</h3>
+            <p>
+              Gas glows after being energised by nearby stars. Hydrogen
+              emission often creates striking red and pink regions.
+            </p>
+          </div>
+        </article>
+
+        <article class="nebula-card nebula-reflection">
+          <div class="nebula-art"></div>
+          <div class="nebula-card-copy">
+            <span>02 / SCATTERED LIGHT</span>
+            <h3>Reflection Nebulae</h3>
+            <p>
+              Dust grains scatter light from nearby stars, often producing
+              a blue appearance.
+            </p>
+          </div>
+        </article>
+
+        <article class="nebula-card nebula-dark">
+          <div class="nebula-art"></div>
+          <div class="nebula-card-copy">
+            <span>03 / HIDDEN REGIONS</span>
+            <h3>Dark Nebulae</h3>
+            <p>
+              Dense dust blocks visible light from objects behind it,
+              creating dark silhouettes against brighter backgrounds.
+            </p>
+          </div>
+        </article>
+
+        <article class="nebula-card nebula-planetary">
+          <div class="nebula-art"></div>
+          <div class="nebula-card-copy">
+            <span>04 / STELLAR AFTERLIVES</span>
+            <h3>Planetary Nebulae</h3>
+            <p>
+              Expelled outer layers of certain evolved stars glow around
+              a hot central stellar remnant.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DEEP SPACE -->
+    <section class="deep-space-section section-padding" id="deep-space">
+      <div class="section-heading">
+        <p class="eyebrow">06 / BEYOND ORDINARY STARS</p>
+        <h2>Enter <span>Deep Space.</span></h2>
+        <p class="section-description">
+          Explore the extraordinary objects and structures that challenge
+          our understanding of gravity, matter and cosmic evolution.
+        </p>
+      </div>
+
+      <div class="deep-space-grid">
+        <article class="deep-card black-hole-card">
+          <div class="deep-card-art"></div>
+          <div class="deep-card-content">
+            <span>EXTREME GRAVITY</span>
+            <h3>Black Holes</h3>
+            <p>
+              Regions of spacetime where gravity is so strong that, inside
+              the event horizon, nothing—not even light—can escape outward.
+            </p>
+            <a href="#black-holes">Enter the black hole chapter →</a>
+          </div>
+        </article>
+
+        <article class="deep-card galaxy-card" id="galaxies">
+          <div class="deep-card-art"></div>
+          <div class="deep-card-content">
+            <span>ISLANDS OF STARS</span>
+            <h3>Galaxies</h3>
+            <p>
+              Vast systems of stars, gas, dust and dark matter, shaped by
+              gravity and cosmic history.
+            </p>
+            <a href="#galaxy-types">Explore galaxy types →</a>
+          </div>
+        </article>
+
+        <article class="deep-card exoplanet-card" id="exoplanets">
+          <div class="deep-card-art"></div>
+          <div class="deep-card-content">
+            <span>WORLDS BEYOND OUR SUN</span>
+            <h3>Exoplanets</h3>
+            <p>
+              Planets orbiting stars other than the Sun, discovered through
+              methods such as transits and radial velocity measurements.
+            </p>
+            <a href="#exoplanet-methods">Discover distant worlds →</a>
+          </div>
+        </article>
+
+        <article class="deep-card neutron-card">
+          <div class="deep-card-art"></div>
+          <div class="deep-card-content">
+            <span>STELLAR REMNANTS</span>
+            <h3>Neutron Stars</h3>
+            <p>
+              Extremely compact remnants of massive stars, containing
+              matter under extraordinary conditions.
+            </p>
+            <a href="#neutron-stars">Explore neutron stars →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLACK HOLES -->
+    <section class="black-hole-section section-padding" id="black-holes">
+      <div class="section-heading">
+        <p class="eyebrow">07 / THE LIMITS OF GRAVITY</p>
+        <h2>Inside the science of <span>Black Holes.</span></h2>
+      </div>
+
+      <div class="black-hole-feature">
+        <div class="black-hole-art" role="img" aria-label="Scientific illustration of a black hole and accretion disk"></div>
+        <div>
+          <h3>Not cosmic vacuum cleaners.</h3>
+          <p>
+            A black hole is a region described by general relativity. Its
+            defining boundary is the event horizon: beyond it, all future
+            paths lead deeper inward.
+          </p>
+          <p>
+            Black holes can form when the cores of sufficiently massive
+            stars collapse. Supermassive black holes are found at the
+            centres of many galaxies, including the Milky Way.
+          </p>
+        </div>
+      </div>
+
+      <div class="black-hole-concepts">
+        <article><strong>01</strong><h3>Event Horizon</h3><p>The boundary beyond which escape to the outside is impossible.</p></article>
+        <article><strong>02</strong><h3>Accretion Disk</h3><p>Hot material orbiting and falling toward a black hole, often emitting intense radiation.</p></article>
+        <article><strong>03</strong><h3>Gravitational Lensing</h3><p>Gravity bends the paths of light, distorting images of background objects.</p></article>
+        <article><strong>04</strong><h3>Gravitational Waves</h3><p>Ripples in spacetime produced by accelerating massive objects, including merging black holes.</p></article>
+      </div>
+
+      <div class="did-you-know">
+        <span class="fact-label">✦ DID YOU KNOW?</span>
+        <p>
+          The first direct image of a black hole's shadow was released in
+          2019 by the Event Horizon Telescope collaboration. It showed
+          the supermassive black hole in galaxy M87.
+        </p>
+        <span class="fact-source">Event Horizon Telescope Collaboration</span>
+      </div>
+    </section>
+
+    <!-- GALAXIES -->
+    <section class="galaxy-section section-padding" id="galaxy-types">
+      <div class="section-heading">
+        <p class="eyebrow">08 / COSMIC CITIES</p>
+        <h2>Discover <span>Galaxies.</span></h2>
+      </div>
+
+      <div class="galaxy-types">
+        <article>
+          <div class="galaxy-art spiral-art"></div>
+          <h3>Spiral Galaxies</h3>
+          <p>Flattened rotating systems with spiral arms, gas, dust and active star-forming regions.</p>
+          <span>Example: The Milky Way</span>
+        </article>
+        <article>
+          <div class="galaxy-art elliptical-art"></div>
+          <h3>Elliptical Galaxies</h3>
+          <p>Rounded or elongated systems, often dominated by older stars and containing less cold gas.</p>
+          <span>Example: M87</span>
+        </article>
+        <article>
+          <div class="galaxy-art irregular-art"></div>
+          <h3>Irregular Galaxies</h3>
+          <p>Galaxies without a clear spiral or elliptical shape, sometimes influenced by interactions.</p>
+          <span>Example: Large Magellanic Cloud</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXOPLANETS -->
+    <section class="exoplanet-section section-padding" id="exoplanet-methods">
+      <div class="section-heading">
+        <p class="eyebrow">09 / WORLDS BEYOND OUR SUN</p>
+        <h2>Worlds beyond <span>Earth.</span></h2>
+        <p class="section-description">
+          Thousands of planets have been confirmed around other stars.
+          Each discovery expands the range of worlds known to science.
+        </p>
+      </div>
+
+      <div class="exoplanet-content">
+        <div class="exoplanet-copy">
+          <h3>How do astronomers find a planet they cannot see directly?</h3>
+          <p>
+            Many exoplanets are detected indirectly by measuring their
+            effects on their host stars. A tiny, repeating dip in starlight
+            can reveal a transit. A small shift in a star's spectrum can
+            reveal the gravitational pull of an orbiting planet.
+          </p>
+        </div>
+
+        <div class="method-grid">
+          <article><span>01</span><h3>Transit Method</h3><p>Measures the small decrease in a star's brightness when a planet passes in front of it.</p></article>
+          <article><span>02</span><h3>Radial Velocity</h3><p>Detects the movement of a star toward and away from us through shifts in its spectrum.</p></article>
+          <article><span>03</span><h3>Direct Imaging</h3><p>Attempts to separate a planet's light from the much brighter light of its host star.</p></article>
+          <article><span>04</span><h3>Microlensing</h3><p>Uses the gravitational lensing effect of a foreground system to reveal a planet's influence.</p></article>
+        </div>
+      </div>
+
+      <div class="did-you-know">
+        <span class="fact-label">✦ DID YOU KNOW?</span>
+        <p>
+          Some exoplanets orbit two stars. These are often called
+          circumbinary planets.
+        </p>
+        <span class="fact-source">NASA Exoplanet Exploration</span>
+      </div>
+    </section>
+
+    <!-- CONSTELLATIONS -->
+    <section class="constellation-section section-padding" id="constellations">
+      <div class="section-heading">
+        <p class="eyebrow">10 / THE NIGHT SKY</p>
+        <h2>Maps written in <span>starlight.</span></h2>
+        <p class="section-description">
+          Human cultures have connected stars into patterns for navigation,
+          storytelling, calendars and scientific observation.
+        </p>
+      </div>
+
+      <div class="constellation-layout">
+        <div class="constellation-visual">
+          <div class="constellation-lines"></div>
+          <span class="constellation-star cs-one"></span>
+          <span class="constellation-star cs-two"></span>
+          <span class="constellation-star cs-three"></span>
+          <span class="constellation-star cs-four"></span>
+          <span class="constellation-star cs-five"></span>
+          <span class="constellation-name">ORION</span>
+        </div>
+        <div class="constellation-copy">
+          <h3>88 officially recognised constellations.</h3>
+          <p>
+            The International Astronomical Union recognises 88 constellations
+            that divide the celestial sphere into defined regions.
+            Constellation stars can appear close together in the sky while
+            being separated by enormous distances in space.
+          </p>
+          <p>
+            Orion, Scorpius, Crux and Ursa Major are among the best-known
+            constellations. Their visibility depends on location, season
+            and time of night.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEUTRON STARS -->
+    <section class="neutron-section section-padding" id="neutron-stars">
+      <div class="section-heading">
+        <p class="eyebrow">11 / MATTER UNDER EXTREME CONDITIONS</p>
+        <h2>Neutron <span>Stars.</span></h2>
+      </div>
+      <div class="neutron-content">
+        <div class="neutron-art"></div>
+        <div>
+          <h3>Small in size. Extraordinary in density.</h3>
+          <p>
+            A neutron star can form when the core of a massive star collapses
+            during a supernova. It is typically only about the size of a city,
+            yet can contain more mass than the Sun.
+          </p>
+          <p>
+            Some neutron stars emit beams of radiation that sweep across
+            space. When those beams regularly point toward Earth, we can
+            detect pulses: these objects are called pulsars.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MYSTERIES -->
+    <section class="mystery-section section-padding" id="mysteries">
+      <div class="section-heading">
+        <p class="eyebrow">12 / QUESTIONS STILL OPEN</p>
+        <h2>The universe is full of <span>mysteries.</span></h2>
+        <p class="section-description">
+          Science advances by asking questions, testing explanations and
+          recognising where evidence is still incomplete.
+        </p>
+      </div>
+
+      <div class="mystery-grid">
+        <article><span>01</span><h3>Dark Matter</h3><p>What is the unseen matter inferred from its gravitational effects on galaxies and cosmic structure?</p></article>
+        <article><span>02</span><h3>Dark Energy</h3><p>What is responsible for the observed accelerated expansion of the universe?</p></article>
+        <article><span>03</span><h3>Life Beyond Earth</h3><p>How common are habitable environments, and does life exist elsewhere?</p></article>
+        <article><span>04</span><h3>Black Hole Information</h3><p>How can gravity, quantum theory and information be reconciled in black hole physics?</p></article>
+        <article><span>05</span><h3>The Early Universe</h3><p>What physical processes shaped the earliest moments accessible to scientific investigation?</p></article>
+        <article><span>06</span><h3>The Whole Universe</h3><p>Is the universe much larger than the observable region, and is it finite or infinite?</p></article>
+      </div>
+    </section>
+
+    <!-- COSMIC TIMELINE -->
+    <section class="timeline-section section-padding" id="timeline">
+      <div class="section-heading">
+        <p class="eyebrow">13 / A HISTORY OF EVERYTHING</p>
+        <h2>The cosmic <span>timeline.</span></h2>
+        <p class="section-description">
+          Travel through the major stages of cosmic history. Dates are
+          approximate and reflect current scientific models.
+        </p>
+      </div>
+
+      <div class="timeline" id="cosmicTimeline">
+        <article class="timeline-event">
+          <span class="timeline-date">13.8 billion years ago</span>
+          <h3>Early hot, dense universe</h3>
+          <p>The universe expands and cools from an extremely hot, dense early state.</p>
+        </article>
+        <article class="timeline-event">
+          <span class="timeline-date">About 380,000 years later</span>
+          <h3>Cosmic Microwave Background</h3>
+          <p>Atoms form and light travels freely through space, leaving the radiation we observe today as the CMB.</p>
+        </article>
+        <article class="timeline-event">
+          <span class="timeline-date">First few hundred million years</span>
+          <h3>First stars and galaxies</h3>
+          <p>The first generations of stars and early galaxies emerge.</p>
+        </article>
+        <article class="timeline-event">
+          <span class="timeline-date">About 4.6 billion years ago</span>
+          <h3>Our Solar System forms</h3>
+          <p>The Sun and planets develop from a rotating cloud of gas and dust.</p>
+        </article>
+        <article class="timeline-event">
+          <span class="timeline-date">Today</span>
+          <h3>Humanity observes the cosmos</h3>
+          <p>Telescopes across Earth and space study the universe in many wavelengths.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHARACTERS -->
+    <section class="characters-section section-padding" id="characters">
+      <div class="section-heading">
+        <p class="eyebrow">MEET YOUR COSMIC GUIDES</p>
+        <h2>Every great discovery needs <span>an explorer.</span></h2>
+        <p class="section-description">
+          Meet the original Star Atlas guide team. Each character has a
+          different scientific speciality and a distinct way of explaining
+          the universe.
+        </p>
+      </div>
+
+      <div class="character-grid">
+        <article class="character-card character-aria">
+          <div class="character-portrait" aria-label="Illustrated portrait of Aria"></div>
+          <div class="character-info">
+            <span>THE COSMIC HISTORIAN</span>
+            <h3>ARIA</h3>
+            <p>
+              Curious, thoughtful and fascinated by the history of the
+              universe. Aria guides visitors through cosmic time, galaxies
+              and the evidence behind the Big Bang model.
+            </p>
+            <div class="character-speciality">Speciality: Cosmology</div>
+            <div class="character-quote">"Every photon carries a story about where it has been."</div>
+          </div>
+        </article>
+
+        <article class="character-card character-orion">
+          <div class="character-portrait" aria-label="Illustrated portrait of Orion"></div>
+          <div class="character-info">
+            <span>THE STELLAR ENGINEER</span>
+            <h3>ORION</h3>
+            <p>
+              Analytical and adventurous, Orion explains how stars are born,
+              how fusion works and why stellar mass determines a star's fate.
+            </p>
+            <div class="character-speciality">Speciality: Stellar astrophysics</div>
+            <div class="character-quote">"A star is gravity and pressure negotiating their balance."</div>
+          </div>
+        </article>
+
+        <article class="character-card character-nova">
+          <div class="character-portrait" aria-label="Illustrated portrait of Nova"></div>
+          <div class="character-info">
+            <span>THE PLANETARY EXPLORER</span>
+            <h3>NOVA</h3>
+            <p>
+              Energetic and observant, Nova investigates planets, moons,
+              atmospheres, planetary geology and the search for habitable
+              environments.
+            </p>
+            <div class="character-speciality">Speciality: Planetary science</div>
+            <div class="character-quote">"A world does not need to look like Earth to surprise us."</div>
+          </div>
+        </article>
+
+        <article class="character-card character-zenith">
+          <div class="character-portrait" aria-label="Illustrated portrait of Zenith"></div>
+          <div class="character-info">
+            <span>THE DEEP-SPACE INVESTIGATOR</span>
+            <h3>ZENITH</h3>
+            <p>
+              Calm and precise, Zenith explores black holes, neutron stars,
+              gravitational waves and the most extreme environments in space.
+            </p>
+            <div class="character-speciality">Speciality: High-energy astrophysics</div>
+            <div class="character-quote">"The strangest discoveries often begin with a tiny signal."</div>
+          </div>
+        </article>
+
+        <article class="character-card character-lyra">
+          <div class="character-portrait" aria-label="Illustrated portrait of Lyra"></div>
+          <div class="character-info">
+            <span>THE NIGHT-SKY NAVIGATOR</span>
+            <h3>LYRA</h3>
+            <p>
+              A patient sky-watcher who teaches constellations, observation,
+              telescope basics and the ways people across history have read
+              the night sky.
+            </p>
+            <div class="character-speciality">Speciality: Observational astronomy</div>
+            <div class="character-quote">"Look up carefully. The sky is never truly still."</div>
+          </div>
+        </article>
+
+        <article class="character-card character-pixel">
+          <div class="character-portrait" aria-label="Illustrated portrait of Pixel"></div>
+          <div class="character-info">
+            <span>THE DISCOVERY COMPANION</span>
+            <h3>PIXEL</h3>
+            <p>
+              The team's friendly data assistant. Pixel introduces scientific
+              instruments, explains how astronomers analyse light and offers
+              quizzes and fascinating facts.
+            </p>
+            <div class="character-speciality">Speciality: Astronomy data and instruments</div>
+            <div class="character-quote">"A good question is the beginning of a great discovery."</div>
+          </div>
+        </article>
+      </div>
+
+      <p class="science-note">
+        These are fictional educational guides. Their dialogue is designed
+        to introduce real scientific ideas; scientific claims are explained
+        in the relevant learning chapters.
+      </p>
+    </section>
+
+    <!-- DID YOU KNOW -->
+    <section class="facts-section section-padding" id="discoveries">
+      <div class="section-heading">
+        <p class="eyebrow">THE COSMIC FACT VAULT</p>
+        <h2>Wait... <span>Did you know?</span></h2>
+        <p class="section-description">
+          Short discoveries that reveal how surprising the universe can be.
+        </p>
+      </div>
+
+      <div class="facts-grid" id="factsGrid">
+        <article class="fact-card">
+          <span>01 / LIGHT</span>
+          <h3>Looking into the past</h3>
+          <p>Because light takes time to travel, distant objects are seen as they were when their light began its journey.</p>
+        </article>
+        <article class="fact-card">
+          <span>02 / SATURN</span>
+          <h3>A planet less dense than water</h3>
+          <p>Saturn's average density is lower than water's. This is a comparison of average density, not a practical floating experiment.</p>
+        </article>
+        <article class="fact-card">
+          <span>03 / JUPITER</span>
+          <h3>A giant moon system</h3>
+          <p>Jupiter has a large family of known moons, including the four large Galilean moons discovered by Galileo in 1610.</p>
+        </article>
+        <article class="fact-card">
+          <span>04 / THE SUN</span>
+          <h3>Our nearest star</h3>
+          <p>Sunlight takes about eight minutes and twenty seconds to reach Earth.</p>
+        </article>
+        <article class="fact-card">
+          <span>05 / SPACE</span>
+          <h3>Space is not completely empty</h3>
+          <p>Interplanetary and interstellar space contain particles, radiation, magnetic fields and dust.</p>
+        </article>
+        <article class="fact-card">
+          <span>06 / GALAXIES</span>
+          <h3>Galaxies can interact</h3>
+          <p>Galaxies can pass near one another, distort each other's shapes and eventually merge.</p>
+        </article>
+        <article class="fact-card">
+          <span>07 / EXOPLANETS</span>
+          <h3>Two suns in one sky</h3>
+          <p>Some planets orbit two stars, creating systems unlike our own Solar System.</p>
+        </article>
+        <article class="fact-card">
+          <span>08 / NEUTRON STARS</span>
+          <h3>City-sized stellar remnants</h3>
+          <p>Neutron stars pack enormous mass into an object only around a few tens of kilometres across.</p>
+        </article>
+        <article class="fact-card">
+          <span>09 / THE MOON</span>
+          <h3>One familiar face</h3>
+          <p>The Moon rotates once in roughly the same time it takes to orbit Earth, so we mostly see the same hemisphere.</p>
+        </article>
+      </div>
+
+      <button class="button button-secondary" id="moreFacts">Reveal another fact ✦</button>
+      <p id="factReveal" class="fact-reveal" aria-live="polite"></p>
+    </section>
+
+    <!-- INTERACTIVE QUIZ -->
+    <section class="quiz-section section-padding" id="quiz">
+      <div class="quiz-container">
+        <div class="quiz-intro">
+          <p class="eyebrow">TEST YOUR COSMIC KNOWLEDGE</p>
+          <h2>Are you ready for the <span>challenge?</span></h2>
+          <p>
+            Put your astronomy knowledge to the test. Start with a few
+            questions and see what you have discovered.
+          </p>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-topline">
+            <span>THE STAR ATLAS CHALLENGE</span>
+            <span id="quizProgress">QUESTION 1</span>
+          </div>
+          <div class="quiz-progress-track"><span id="quizProgressBar"></span></div>
+          <h3 id="quizQuestion">Which planet is closest to the Sun?</h3>
+          <div class="quiz-options" id="quizOptions">
+            <button class="quiz-option" data-answer="Venus">Venus</button>
+            <button class="quiz-option" data-answer="Mercury">Mercury</button>
+            <button class="quiz-option" data-answer="Mars">Mars</button>
+            <button class="quiz-option" data-answer="Earth">Earth</button>
+          </div>
+          <p id="quizFeedback" aria-live="polite"></p>
+          <button class="button button-primary" id="nextQuestion" disabled>Next question →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUTURE -->
+    <section class="future-section section-padding" id="future">
+      <div class="section-heading">
+        <p class="eyebrow">14 / THE NEXT FRONTIER</p>
+        <h2>The future of <span>astronomy.</span></h2>
+      </div>
+
+      <div class="future-grid">
+        <article>
+          <span>01</span>
+          <h3>Space Telescopes</h3>
+          <p>Observatories beyond Earth's atmosphere study the universe in wavelengths that the atmosphere absorbs or distorts.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Next-Generation Observatories</h3>
+          <p>New ground-based and space-based instruments aim to observe fainter and more distant objects.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Gravitational-Wave Astronomy</h3>
+          <p>Detectors reveal cosmic events through ripples in spacetime rather than electromagnetic light alone.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Planetary Exploration</h3>
+          <p>Robotic missions investigate worlds, moons, asteroids and comets to understand how planetary systems evolve.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="sources-section section-padding" id="sources">
+      <div class="section-heading">
+        <p class="eyebrow">FOLLOW THE EVIDENCE</p>
+        <h2>Knowledge begins with <span>good sources.</span></h2>
+        <p class="section-description">
+          Use these scientific organisations and research resources to
+          explore astronomy beyond this website.
+        </p>
+      </div>
+
+      <div class="source-list">
+        <a href="https://science.nasa.gov/" target="_blank" rel="noopener noreferrer">
+          <span>NASA Science</span><span>Space science and mission discoveries ↗</span>
+        </a>
+        <a href="https://solarsystem.nasa.gov/" target="_blank" rel="noopener noreferrer">
+          <span>NASA Solar System Exploration</span><span>Planets, moons and small bodies ↗</span>
+        </a>
+        <a href="https://exoplanets.nasa.gov/" target="_blank" rel="noopener noreferrer">
+          <span>NASA Exoplanet Exploration</span><span>Worlds beyond our Solar System ↗</span>
+        </a>
+        <a href="https://www.esa.int/Science_Exploration" target="_blank" rel="noopener noreferrer">
+          <span>European Space Agency</span><span>Space science and exploration ↗</span>
+        </a>
+        <a href="https://www.iau.org/" target="_blank" rel="noopener noreferrer">
+          <span>International Astronomical Union</span><span>Astronomy standards and constellations ↗</span>
+        </a>
+        <a href="https://www.eso.org/public/" target="_blank" rel="noopener noreferrer">
+          <span>European Southern Observatory</span><span>Observatories and astronomical research ↗</span>
+        </a>
+        <a href="https://eventhorizontelescope.org/" target="_blank" rel="noopener noreferrer">
+          <span>Event Horizon Telescope</span><span>Black hole imaging research ↗</span>
+        </a>
+      </div>
+
+      <p class="science-note">
+        This educational site simplifies some advanced topics. Scientific
+        measurements and interpretations can change as new observations
+        and research become available. Check the linked sources for updates.
+      </p>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta section-padding">
+      <div class="final-cta-content">
+        <p class="eyebrow">THE COSMOS IS STILL UNFOLDING</p>
+        <h2>Stay curious.<br><span>Keep looking up.</span></h2>
+        <p>
+          Every answer opens another question. Your journey through the
+          universe has only just begun.
+        </p>
+        <a class="button button-primary" href="#top">Return to the beginning ↑</a>
+      </div>
+      <div class="final-cta-orb" aria-hidden="true"></div>
+    </section>
+
+  </main>
+
+  <!-- TOPIC READER MODAL -->
+  <div class="topic-modal" id="topicModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-content" role="dialog" aria-modal="true"
+      aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close topic">✕</button>
+      <p class="eyebrow" id="modalEyebrow">STAR ATLAS FIELD GUIDE</p>
+      <h2 id="modalTitle">Explore a world</h2>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home">
+      <span class="brand-symbol">✦</span>
+      <span class="brand-name">THE STAR <strong>ATLAS</strong></span>
+    </a>
+
+    <p>An educational journey through astronomy, space science and the cosmos.</p>
+
+    <div class="footer-links">
+      <a href="#universe">Universe</a>
+      <a href="#solar-system">Solar System</a>
+      <a href="#stars">Stars</a>
+      <a href="#sources">Sources</a>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear">2026</span> THE STAR ATLAS</span>
+      <span>BUILT FOR THE CURIOUS.</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+</body>
+</html>
